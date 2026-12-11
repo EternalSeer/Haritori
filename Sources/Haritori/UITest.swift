@@ -204,9 +204,9 @@ enum UITest {
         press(L("Text", "文字", "テキスト"))
         click(CGPoint(x: 420, y: 120))
         if let field = all(NSTextField.self, in: view).first(where: { $0.isEditable }) {
-            field.currentEditor()?.insertText("文字标注 Text")  // as typing does
+            field.currentEditor()?.insertText(L("Annotation text", "文字标注", "テキストの注釈"))  // as typing does
             (field.currentEditor() as? NSTextView)?.insertNewlineIgnoringFieldEditor(nil)  // what Shift+Return does
-            field.currentEditor()?.insertText("第二行 line 2")
+            field.currentEditor()?.insertText(L("Second line", "第二行", "2 行目"))
             move(CGPoint(x: 430, y: 120))
             log("      cursor on text field: \(cursorName())")
             snapshot(back, "05-annotating-text-open")

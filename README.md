@@ -5,11 +5,11 @@
 A small native macOS tool for screenshots and pinned images. Swift + AppKit, no third-party dependencies.
 The feature set and shortcuts follow [MrTangLuyao/sniplite](https://github.com/MrTangLuyao/sniplite) (MIT, Windows); the code is an independent rewrite.
 
-![Annotating a selection](docs/annotate.png)
+![Annotating a selection](docs/en/annotate.png)
 
 | Pinned on screen | Recognized text |
 | --- | --- |
-| ![A pinned capture](docs/pin.png) | ![The text recognition panel](docs/ocr.png) |
+| ![A pinned capture](docs/en/pin.png) | ![The text recognition panel](docs/en/ocr.png) |
 
 - Capture a region or a window, with a magnifier and a colour picker
 - Annotate: rectangle, ellipse, arrow, pen, text, numbered markers, mosaic, with undo and redo
@@ -100,6 +100,12 @@ open -n -W /Applications/Haritori.app --args --uitest /tmp/haritori-uitest
 macOS ネイティブの小さなスクリーンショット・ピン留めツールです。Swift + AppKit 製で、サードパーティの依存はありません。
 機能とショートカットは [MrTangLuyao/sniplite](https://github.com/MrTangLuyao/sniplite)（MIT、Windows）を参考にしており、コードは独自に書き直したものです。
 
+![選択範囲に注釈を付ける](docs/ja/annotate.png)
+
+| 画面にピン留め | 認識した文字 |
+| --- | --- |
+| ![ピン留めした画像](docs/ja/pin.png) | ![文字認識パネル](docs/ja/ocr.png) |
+
 - 範囲またはウインドウを撮影（拡大鏡とカラーピッカー付き）
 - 注釈：四角形、楕円、矢印、ペン、テキスト、番号、モザイク。取り消しとやり直しに対応
 - 撮影した画像やクリップボードの内容を最前面にピン留め
@@ -188,6 +194,12 @@ open -n -W /Applications/Haritori.app --args --uitest /tmp/haritori-uitest
 
 macOS 原生的截图和贴图小工具，Swift + AppKit，无第三方依赖。
 功能设计和快捷键参考 [MrTangLuyao/sniplite](https://github.com/MrTangLuyao/sniplite)（MIT，Windows），代码是独立重写的。
+
+![给选区加标注](docs/zh/annotate.png)
+
+| 贴在屏幕上 | 识别出的文字 |
+| --- | --- |
+| ![一张贴图](docs/zh/pin.png) | ![文字识别面板](docs/zh/ocr.png) |
 
 - 截取区域或窗口，带放大镜和取色
 - 标注：矩形、椭圆、箭头、画笔、文字、序号、马赛克，支持撤销和重做
