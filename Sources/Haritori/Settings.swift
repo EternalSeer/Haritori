@@ -14,12 +14,12 @@ enum HotAction: String, CaseIterable {
 
     var title: String {
         switch self {
-        case .capture: return L("Capture", "截图")
-        case .quickCapture: return L("Quick capture (save the whole screen to a file)", "快速截图（整屏直接存文件）")
-        case .pinClipboard: return L("Pin the clipboard", "贴出剪贴板内容")
-        case .togglePins: return L("Hide / show all pins", "隐藏 / 显示全部贴图")
-        case .ocr: return L("Capture and recognize text", "截图并识别文字")
-        case .ocrCopy: return L("Capture and copy text", "截图并复制文字")
+        case .capture: return L("Capture", "截图", "撮影")
+        case .quickCapture: return L("Quick capture (save the whole screen to a file)", "快速截图（整屏直接存文件）", "クイック撮影（画面全体をファイルに保存）")
+        case .pinClipboard: return L("Pin the clipboard", "贴出剪贴板内容", "クリップボードをピン留め")
+        case .togglePins: return L("Hide / show all pins", "隐藏 / 显示全部贴图", "すべてのピンを隠す / 表示")
+        case .ocr: return L("Capture and recognize text", "截图并识别文字", "撮影して文字を認識")
+        case .ocrCopy: return L("Capture and copy text", "截图并复制文字", "撮影して文字をコピー")
         }
     }
 
@@ -59,7 +59,7 @@ enum HotAction: String, CaseIterable {
 enum Settings {
     private static let defaults = UserDefaults.standard
 
-    /// Interface language: "en" (default) or "zh".
+    /// Interface language: "en" (default), "zh" or "ja".
     static var language: String {
         get { defaults.string(forKey: "language") ?? "en" }
         set { defaults.set(newValue, forKey: "language") }
@@ -145,7 +145,7 @@ enum FullScreenGuard {
 }
 
 /// The interface text in the chosen language.
-func L(_ en: String, _ zh: String) -> String { Settings.language == "zh" ? zh : en }
+func L(_ en: String, _ zh: String, _ ja: String) -> String { ["zh": zh, "ja": ja][Settings.language] ?? en }
 
 final class Preferences: NSObject {
     static let shared = Preferences()
@@ -170,26 +170,26 @@ final class Preferences: NSObject {
             pathLabel.stringValue = Settings.saveDirectory.path
             pathLabel.lineBreakMode = .byTruncatingMiddle
             pathLabel.widthAnchor.constraint(lessThanOrEqualToConstant: 260).isActive = true
-            let choose = NSButton(title: L("Choose…", "选择…"), target: self, action: #selector(chooseFolder))
-            rows.append([NSTextField(labelWithString: L("Save to", "保存位置")), NSStackView(views: [pathLabel, choose])])
-            let login = NSButton(checkboxWithTitle: L("Launch Haritori at login", "登录时启动 Haritori"), target: self, action: #selector(toggleLogin))
+            let choose = NSButton(title: L("Choose…", "选择…", "選択…"), target: self, action: #selector(chooseFolder))
+            rows.append([NSTextField(labelWithString: L("Save to", "保存位置", "保存先")), NSStackView(views: [pathLabel, choose])])
+            let login = NSButton(checkboxWithTitle: L("Launch Haritori at login", "登录时启动 Haritori", "ログイン時に Haritori を起動"), target: self, action: #selector(toggleLogin))
             login.state = SMAppService.mainApp.status == .enabled ? .on : .off
             rows.append([NSGridCell.emptyContentView, login])
-            let yield = NSButton(checkboxWithTitle: L("Turn shortcuts off while a full-screen app (a game) is in front", "全屏程序（如游戏）在前台时，快捷键不生效"), target: self, action: #selector(toggleYield))
+            let yield = NSButton(checkboxWithTitle: L("Turn shortcuts off while a full-screen app (a game) is in front", "全屏程序（如游戏）在前台时，快捷键不生效", "フルスクリーンのアプリ（ゲームなど）が前面にある間はショートカットを無効にする"), target: self, action: #selector(toggleYield))
             yield.state = Settings.yieldToFullScreen ? .on : .off
             rows.append([NSGridCell.emptyContentView, yield])
 
             let language = NSPopUpButton(title: "", target: self, action: #selector(languagePicked))
-            language.addItems(withTitles: ["English", "中文"])
-            language.selectItem(at: Settings.language == "zh" ? 1 : 0)
-            rows.append([NSTextField(labelWithString: "Language / 语言"), language])
+            language.addItems(withTitles: ["English", "中文", "日本語"])
+            language.selectItem(at: ["en", "zh", "ja"].firstIndex(of: Settings.language) ?? 0)
+            rows.append([NSTextField(labelWithString: "Language"), language])
 
             let grid = NSGridView(views: rows)
             grid.column(at: 0).xPlacement = .trailing
             grid.rowSpacing = 10
             grid.translatesAutoresizingMaskIntoConstraints = false
             let w = NSWindow(contentRect: .zero, styleMask: [.titled, .closable], backing: .buffered, defer: false)
-            w.title = L("Haritori Preferences", "Haritori 偏好设置")
+            w.title = L("Haritori Preferences", "Haritori 偏好设置", "Haritori 設定")
             w.isReleasedWhenClosed = false
             let content = NSView()
             content.addSubview(grid)
@@ -211,7 +211,7 @@ final class Preferences: NSObject {
         guard monitor == nil else { return }
         let action = HotAction.allCases[sender.tag]
         let old = Settings.binding(for: action)
-        sender.title = L("Press the new shortcut… (Esc cancels)", "按下新快捷键…（Esc 取消）")
+        sender.title = L("Press the new shortcut… (Esc cancels)", "按下新快捷键…（Esc 取消）", "新しいショートカットを押してください…（Esc でキャンセル）")
         HotKeys.unregisterAll()  // or pressing the current hotkey would fire it instead of being recorded
         monitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [self] event in
             let code = Int(event.keyCode), flags = event.modifierFlags
@@ -234,8 +234,8 @@ final class Preferences: NSObject {
                 Settings.setBinding(old, for: action)
                 HotAction.registerAll()
                 let alert = NSAlert()
-                alert.messageText = L("This shortcut is already taken", "这个快捷键已被占用")
-                alert.informativeText = L("Another app or another Haritori feature uses it. The previous one, \(old.label), is back.", "它已被其他程序或 Haritori 的另一个功能使用，已恢复为原来的 \(old.label)。")
+                alert.messageText = L("This shortcut is already taken", "这个快捷键已被占用", "このショートカットはすでに使われています")
+                alert.informativeText = L("Another app or another Haritori feature uses it. The previous one, \(old.label), is back.", "它已被其他程序或 Haritori 的另一个功能使用，已恢复为原来的 \(old.label)。", "ほかのアプリまたは Haritori の別の機能が使っています。元の \(old.label) に戻しました。")
                 alert.runModal()
             }
             sender.title = Settings.binding(for: action).label
@@ -256,7 +256,7 @@ final class Preferences: NSObject {
     }
 
     @objc private func languagePicked(_ sender: NSPopUpButton) {
-        Settings.language = sender.indexOfSelectedItem == 1 ? "zh" : "en"
+        Settings.language = ["en", "zh", "ja"][sender.indexOfSelectedItem]
         (NSApp.delegate as? AppDelegate)?.buildMenu()
         // Rebuild this window in the new language.
         window?.close()

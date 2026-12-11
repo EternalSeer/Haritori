@@ -30,10 +30,10 @@ final class CaptureSession {
         CGRequestScreenCaptureAccess()
         NSApp.activate(ignoringOtherApps: true)
         let alert = NSAlert()
-        alert.messageText = L("Haritori needs the Screen Recording permission", "Haritori 需要“屏幕录制”权限")
-        alert.informativeText = L("Turn Haritori on in System Settings → Privacy & Security → Screen Recording, then start Haritori again.", "请在 系统设置 → 隐私与安全性 → 屏幕录制 中打开 Haritori，然后重新启动 Haritori。")
-        alert.addButton(withTitle: L("Open System Settings", "打开系统设置"))
-        alert.addButton(withTitle: L("Cancel", "取消"))
+        alert.messageText = L("Haritori needs the Screen Recording permission", "Haritori 需要“屏幕录制”权限", "Haritori には「画面収録」の許可が必要です")
+        alert.informativeText = L("Turn Haritori on in System Settings → Privacy & Security → Screen Recording, then start Haritori again.", "请在 系统设置 → 隐私与安全性 → 屏幕录制 中打开 Haritori，然后重新启动 Haritori。", "システム設定 → プライバシーとセキュリティ → 画面収録 で Haritori をオンにして、Haritori を再起動してください。")
+        alert.addButton(withTitle: L("Open System Settings", "打开系统设置", "システム設定を開く"))
+        alert.addButton(withTitle: L("Cancel", "取消", "キャンセル"))
         if alert.runModal() == .alertFirstButtonReturn,
            let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture") {
             NSWorkspace.shared.open(url)
@@ -100,7 +100,7 @@ final class CaptureSession {
                 guard let image = try await grab(screen, content) else { throw CocoaError(.featureUnsupported) }
                 let file = Output.newFile("png")
                 try Output.writePNG(image, to: file)
-                Toast.show(L("Saved \(file.lastPathComponent)", "已保存 \(file.lastPathComponent)"))
+                Toast.show(L("Saved \(file.lastPathComponent)", "已保存 \(file.lastPathComponent)", "\(file.lastPathComponent) を保存しました"))
             } catch {
                 NSApp.activate(ignoringOtherApps: true)
                 NSAlert(error: error).runModal()
@@ -159,7 +159,7 @@ enum Output {
     static func copy(_ image: NSImage) {
         NSPasteboard.general.clearContents()
         NSPasteboard.general.writeObjects([image])
-        Toast.show(L("Image copied", "已复制图片"))
+        Toast.show(L("Image copied", "已复制图片", "画像をコピーしました"))
     }
 
     private static func fileName(_ ext: String) -> String {

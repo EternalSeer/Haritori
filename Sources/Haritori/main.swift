@@ -22,8 +22,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let taken = HotAction.registerAll().map { Settings.binding(for: $0).label }
         if !taken.isEmpty {
             let alert = NSAlert()
-            alert.messageText = L("Shortcuts already taken: \(taken.joined(separator: ", "))", "快捷键被占用：\(taken.joined(separator: "、"))")
-            alert.informativeText = L("Another app has registered these shortcuts. The features are still available from the menu bar icon.", "这些快捷键已被其他程序注册，仍可以从菜单栏图标使用对应功能。")
+            alert.messageText = L("Shortcuts already taken: \(taken.joined(separator: ", "))", "快捷键被占用：\(taken.joined(separator: "、"))", "使用中のショートカット：\(taken.joined(separator: "、"))")
+            alert.informativeText = L("Another app has registered these shortcuts. The features are still available from the menu bar icon.", "这些快捷键已被其他程序注册，仍可以从菜单栏图标使用对应功能。", "これらのショートカットはほかのアプリが登録しています。機能はメニューバーのアイコンから引き続き使えます。")
             alert.runModal()
         }
         FullScreenGuard.start()
@@ -40,8 +40,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             item.tag = index
         }
         menu.addItem(.separator())
-        menu.addItem(withTitle: L("Preferences…", "偏好设置…"), action: #selector(preferences), keyEquivalent: ",").target = self
-        menu.addItem(withTitle: L("Quit Haritori", "退出 Haritori"), action: #selector(NSApplication.terminate), keyEquivalent: "q")
+        menu.addItem(withTitle: L("Preferences…", "偏好设置…", "設定…"), action: #selector(preferences), keyEquivalent: ",").target = self
+        menu.addItem(withTitle: L("Quit Haritori", "退出 Haritori", "Haritori を終了"), action: #selector(NSApplication.terminate), keyEquivalent: "q")
         statusItem.menu = menu
     }
 

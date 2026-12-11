@@ -27,12 +27,12 @@ enum OCR {
                 case .success(let text) where copyOnly:
                     guard !text.isEmpty else {
                         NSSound.beep()
-                        Toast.show(L("No text found", "未识别到文字"))
+                        Toast.show(L("No text found", "未识别到文字", "文字が見つかりません"))
                         return
                     }
                     NSPasteboard.general.clearContents()
                     NSPasteboard.general.setString(text, forType: .string)
-                    Toast.show(L("Copied \(text.count) characters", "已复制 \(text.count) 个字"))
+                    Toast.show(L("Copied \(text.count) characters", "已复制 \(text.count) 个字", "\(text.count) 文字をコピーしました"))
                 case .success(let text):
                     ResultPanel.show(text, near: rect)
                 }
@@ -63,7 +63,7 @@ enum ResultPanel {
             let size = CGSize(width: 380, height: 260)
             let p = NSPanel(contentRect: CGRect(origin: .zero, size: size), styleMask: [.titled, .closable, .resizable, .utilityWindow],
                             backing: .buffered, defer: false)
-            p.title = L("Recognized Text", "文字识别")
+            p.title = L("Recognized Text", "文字识别", "文字認識")
             p.level = .floating
             p.isReleasedWhenClosed = false
             p.hidesOnDeactivate = false
@@ -74,7 +74,7 @@ enum ResultPanel {
             view.font = .systemFont(ofSize: 14)
             view.isRichText = false
             view.textContainerInset = CGSize(width: 6, height: 6)
-            let copy = NSButton(title: L("Copy All", "复制全部"), target: self, action: #selector(Actions.copyAll))
+            let copy = NSButton(title: L("Copy All", "复制全部", "すべてコピー"), target: self, action: #selector(Actions.copyAll))
             copy.target = Actions.shared
             copy.keyEquivalent = "\r"
             copy.sizeToFit()
@@ -86,7 +86,7 @@ enum ResultPanel {
             textView = view
         }
         guard let panel, let textView else { return }
-        textView.string = text.isEmpty ? L("(No text found)", "（未识别到文字）") : text
+        textView.string = text.isEmpty ? L("(No text found)", "（未识别到文字）", "（文字が見つかりません）") : text
         // Beside the selection: to its right, else to its left, always on its screen.
         let screen = (NSScreen.screens.first { $0.frame.intersects(rect) } ?? NSScreen.screens[0]).visibleFrame
         var origin = CGPoint(x: rect.maxX + 12, y: rect.maxY - panel.frame.height)

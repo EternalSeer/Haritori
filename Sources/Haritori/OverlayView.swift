@@ -123,9 +123,9 @@ final class OverlayView: NSView, NSTextFieldDelegate {
 
     private lazy var toolbar: NSStackView = {
         let tools: [(Annotation.Kind, String, String)] = [
-            (.rect, "rectangle", L("Rectangle", "矩形")), (.ellipse, "circle", L("Ellipse", "椭圆")), (.arrow, "arrow.up.right", L("Arrow", "箭头")),
-            (.pen, "pencil", L("Pen", "画笔")), (.text, "textformat", L("Text", "文字")), (.number, "1.circle", L("Number", "序号")),
-            (.mosaic, "square.grid.3x3.fill", L("Mosaic", "马赛克"))]
+            (.rect, "rectangle", L("Rectangle", "矩形", "四角形")), (.ellipse, "circle", L("Ellipse", "椭圆", "楕円")), (.arrow, "arrow.up.right", L("Arrow", "箭头", "矢印")),
+            (.pen, "pencil", L("Pen", "画笔", "ペン")), (.text, "textformat", L("Text", "文字", "テキスト")), (.number, "1.circle", L("Number", "序号", "番号")),
+            (.mosaic, "square.grid.3x3.fill", L("Mosaic", "马赛克", "モザイク"))]
         toolButtons = tools.map { button($0.1, $0.2, tag: $0.0.rawValue, #selector(toolPicked)) }
         func separator() -> NSView {
             let line = NSView()
@@ -137,17 +137,17 @@ final class OverlayView: NSView, NSTextFieldDelegate {
         }
         let row = NSStackView(views: toolButtons + [
             separator(),
-            button("arrow.uturn.backward", L("Undo ⌘Z", "撤销 ⌘Z"), #selector(undo)), button("arrow.uturn.forward", L("Redo ⇧⌘Z", "重做 ⇧⌘Z"), #selector(redo)),
+            button("arrow.uturn.backward", L("Undo ⌘Z", "撤销 ⌘Z", "取り消す ⌘Z"), #selector(undo)), button("arrow.uturn.forward", L("Redo ⇧⌘Z", "重做 ⇧⌘Z", "やり直す ⇧⌘Z"), #selector(redo)),
             separator(),
-            button("text.viewfinder", L("Recognize text ⌘O (⇧⌘C copies it)", "识别文字 ⌘O（⇧⌘C 直接复制文字）"), #selector(toolbarOCR)),
-            button("doc.on.doc", L("Copy Enter", "复制 Enter"), #selector(toolbarCopy)),
-            button("square.and.arrow.down", L("Save ⌘S", "保存 ⌘S"), #selector(toolbarSave)),
-            button("pin", L("Pin ⌘T", "贴图 ⌘T"), #selector(toolbarPin)),
-            button("arrow.up.and.down.text.horizontal", L("Long screenshot ⌘L", "长截图 ⌘L"), #selector(toolbarLong)),
-            button("xmark", L("Cancel Esc", "取消 Esc"), #selector(toolbarCancel))])
+            button("text.viewfinder", L("Recognize text ⌘O (⇧⌘C copies it)", "识别文字 ⌘O（⇧⌘C 直接复制文字）", "文字を認識 ⌘O（⇧⌘C でコピー）"), #selector(toolbarOCR)),
+            button("doc.on.doc", L("Copy Enter", "复制 Enter", "コピー Enter"), #selector(toolbarCopy)),
+            button("square.and.arrow.down", L("Save ⌘S", "保存 ⌘S", "保存 ⌘S"), #selector(toolbarSave)),
+            button("pin", L("Pin ⌘T", "贴图 ⌘T", "ピン留め ⌘T"), #selector(toolbarPin)),
+            button("arrow.up.and.down.text.horizontal", L("Long screenshot ⌘L", "长截图 ⌘L", "長いスクリーンショット ⌘L"), #selector(toolbarLong)),
+            button("xmark", L("Cancel Esc", "取消 Esc", "キャンセル Esc"), #selector(toolbarCancel))])
         row.spacing = 4
-        colorButtons = palette.indices.map { button("circle", L("Color", "颜色"), tag: $0, #selector(colorPicked)) }
-        widthButtons = widths.indices.map { button("circle.fill", L("Width", "粗细"), size: 5 + CGFloat($0) * 4, tag: $0, #selector(widthPicked)) }
+        colorButtons = palette.indices.map { button("circle", L("Color", "颜色", "色"), tag: $0, #selector(colorPicked)) }
+        widthButtons = widths.indices.map { button("circle.fill", L("Width", "粗细", "太さ"), size: 5 + CGFloat($0) * 4, tag: $0, #selector(widthPicked)) }
         optionsRow = NSStackView(views: colorButtons + widthButtons)
         optionsRow.spacing = 4
         let stack = NSStackView(views: [row, optionsRow])
@@ -611,7 +611,7 @@ final class OverlayView: NSView, NSTextFieldDelegate {
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(hex, forType: .string)
         session.cancel()
-        Toast.show(L("Color copied: \(hex)", "已复制颜色 \(hex)"))
+        Toast.show(L("Color copied: \(hex)", "已复制颜色 \(hex)", "色をコピーしました：\(hex)"))
     }
 
     // MARK: Drawing
@@ -709,7 +709,7 @@ final class OverlayView: NSView, NSTextFieldDelegate {
         ctx.setLineWidth(1)
         ctx.stroke(box)
         ctx.stroke(CGRect(x: box.midX - cell / 2, y: box.midY - cell / 2, width: cell, height: cell))
-        label("(\(px.x), \(px.y))  \(hexColor(at: mouse) ?? "")  \(L("C copies the color", "C 复制颜色"))", at: CGPoint(x: box.minX, y: box.minY - 24))
+        label("(\(px.x), \(px.y))  \(hexColor(at: mouse) ?? "")  \(L("C copies the color", "C 复制颜色", "C で色をコピー"))", at: CGPoint(x: box.minX, y: box.minY - 24))
     }
 }
 
