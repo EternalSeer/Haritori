@@ -5,6 +5,12 @@
 A small native macOS tool for screenshots and pinned images. Swift + AppKit, no third-party dependencies.
 The feature set and shortcuts follow [MrTangLuyao/sniplite](https://github.com/MrTangLuyao/sniplite) (MIT, Windows); the code is an independent rewrite.
 
+![Annotating a selection](docs/annotate.png)
+
+| Pinned on screen | Recognized text |
+| --- | --- |
+| ![A pinned capture](docs/pin.png) | ![The text recognition panel](docs/ocr.png) |
+
 - Capture a region or a window, with a magnifier and a colour picker
 - Annotate: rectangle, ellipse, arrow, pen, text, numbered markers, mosaic, with undo and redo
 - Pin a capture or the clipboard on top of everything

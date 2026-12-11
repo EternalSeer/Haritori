@@ -18,7 +18,6 @@ enum UITest {
         target.window?.displayIfNeeded()
         CATransaction.flush()
         let scale: CGFloat = 2
-        // Note: areas the overlay clears (the selection) come out white here; on screen they show the screenshot.
         guard let layer = target.layer,
               let ctx = CGContext(data: nil, width: Int(target.bounds.width * scale), height: Int(target.bounds.height * scale),
                                   bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!,
@@ -29,6 +28,11 @@ enum UITest {
             ctx.fill(target.bounds)
         }
         layer.render(in: ctx)
+        // Rendering this way, the area the overlay clears (the selection) wipes the screenshot under it: put it back.
+        if let under = layer.contents, CFGetTypeID(under as CFTypeRef) == CGImage.typeID {
+            ctx.setBlendMode(.destinationOver)
+            ctx.draw(under as! CGImage, in: target.bounds)
+        }
         if let image = ctx.makeImage() { try? Output.writePNG(image, to: dir.appendingPathComponent(name + ".png")) }
     }
 
