@@ -1,14 +1,14 @@
 #!/bin/sh
 # Build Haritori and install it as /Applications/Haritori.app (the only copy: none is kept in this folder).
-# Quit a running Haritori first.
+# Quit a running Haritori first. release.sh reuses this with APP (where to build) and BIN (a ready binary).
 set -e
 cd "$(dirname "$0")"
-swift build -c release
-APP=/Applications/Haritori.app
+[ -n "$BIN" ] || { swift build -c release; BIN=.build/release/Haritori; }
+APP="${APP:-/Applications/Haritori.app}"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/Scissors.icns"
-cp .build/release/Haritori "$APP/Contents/MacOS/Haritori"
+cp "$BIN" "$APP/Contents/MacOS/Haritori"
 cat > "$APP/Contents/Info.plist" <<'EOF'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">

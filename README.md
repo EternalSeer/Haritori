@@ -1,22 +1,211 @@
-# Haritori for macOS
+# Haritori
 
-macOS 原生的截图和贴图小工具，Swift + AppKit，无第三方依赖。
-功能设计和快捷键参考 [MrTangLuyao/sniplite](https://github.com/MrTangLuyao/sniplite)（MIT，Windows），代码是独立重写的。
+**English** · [日本語](#日本語) · [中文](#中文)
 
-## 构建和运行
+A small native macOS tool for screenshots and pinned images. Swift + AppKit, no third-party dependencies.
+The feature set and shortcuts follow [MrTangLuyao/sniplite](https://github.com/MrTangLuyao/sniplite) (MIT, Windows); the code is an independent rewrite.
 
-需要 macOS 14 以上和 Xcode Command Line Tools。
+- Capture a region or a window, with a magnifier and a colour picker
+- Annotate: rectangle, ellipse, arrow, pen, text, numbered markers, mosaic, with undo and redo
+- Pin a capture or the clipboard on top of everything
+- Offline text recognition (English, Japanese, Chinese)
+- Long screenshots, stitched while you scroll
+- Global shortcuts you can rebind, released automatically while a full-screen app such as a game is in front
+
+## Install
+
+Requires macOS 14 or later, Apple silicon or Intel.
+
+1. Download `Haritori-x.y.z.dmg` from [Releases](https://github.com/EternalSeer/Haritori/releases/latest).
+2. Open it and drag **Haritori** onto **Applications**.
+3. Haritori is not notarized by Apple, so the first launch is blocked. Open it once, then go to System Settings → Privacy & Security, scroll down and click **Open Anyway**. Or run this instead:
+
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/Haritori.app
+   ```
+
+4. Turn Haritori on in System Settings → Privacy & Security → Screen Recording, then start it again.
+
+Haritori lives in the menu bar (scissors icon) and has no Dock icon.
+F1, F3 and F4 need the fn key held, unless "Use F1, F2, etc. keys as standard function keys" is on in System Settings → Keyboard.
+
+## Shortcuts
+
+| Key | Action |
+| --- | --- |
+| F1 | Capture |
+| ⇧F1 | Quick capture: save the screen under the pointer as a PNG |
+| Drag / click | Select a region / select the window under the pointer |
+| Scroll (before selecting) | Step to a larger or smaller window, up to the whole screen |
+| Enter | Copy the selection |
+| ⌘S | Save as PNG |
+| F4 / ⇧F4 | Capture and recognize text / capture and copy the text |
+| ⌘O / ⇧⌘C | Recognize text in the selection / copy it |
+| ⌘L | Long screenshot: scroll the page down yourself, it is stitched as you go |
+| ⌘T, middle click | Pin the selection to the screen |
+| C (before selecting) | Copy the colour under the pointer |
+| Arrow keys, W A S D | Move the pointer or the selection by 1 point, 10 with Shift |
+| Toolbar | Rectangle, ellipse, arrow, pen, text, number, mosaic; colour and width appear once a tool is chosen |
+| ⌘Z / ⇧⌘Z | Undo / redo an annotation |
+| Click an annotation with no tool chosen | Select it: drag to move, Delete to remove |
+| ⇧Return in the text tool | New line (Return confirms, Esc discards) |
+| Right click | Clear the selection; once more leaves the capture |
+| Esc | Leave the capture |
+| F3 | Pin the image or text on the clipboard |
+| ⇧F3 | Hide / show all pins |
+| On a pin: drag / scroll / double click / right click | Move / zoom (pinch works too) / close / menu |
+
+While another app fills the whole screen (a game, for example), the global shortcuts are released so the keys reach that app. They come back when it leaves full screen or the front.
+
+The global shortcuts, the save folder, launch at login and the full-screen switch are in the menu bar icon → Preferences.
+
+## Build from source
+
+Needs the Xcode Command Line Tools.
 
 ```bash
 ./build-app.sh
 ```
 
+This builds and installs `/Applications/Haritori.app`. Without the author's signing certificate it is signed ad hoc, and macOS then asks for the Screen Recording permission again after every build.
+
+`./release.sh` builds the universal DMG into `dist/`.
+
+Self-check:
+
 ```bash
-open /Applications/Haritori.app
+swift run Haritori --selftest
 ```
 
-首次运行要在 系统设置 → 隐私与安全性 → 屏幕录制 里打开 Haritori，然后重启它。
-F1、F3 需要按住 fn，或者在 系统设置 → 键盘 里打开“将 F1、F2 等键用作标准功能键”。
+UI test: drives the real interface with synthetic mouse and keyboard events and writes pictures and a report to the folder (a few windows flash on screen).
+
+```bash
+open -n -W /Applications/Haritori.app --args --uitest /tmp/haritori-uitest
+```
+
+## License
+
+[MIT](LICENSE)
+
+---
+
+# 日本語
+
+macOS ネイティブの小さなスクリーンショット・ピン留めツールです。Swift + AppKit 製で、サードパーティの依存はありません。
+機能とショートカットは [MrTangLuyao/sniplite](https://github.com/MrTangLuyao/sniplite)（MIT、Windows）を参考にしており、コードは独自に書き直したものです。
+
+- 範囲またはウインドウを撮影（拡大鏡とカラーピッカー付き）
+- 注釈：四角形、楕円、矢印、ペン、テキスト、番号、モザイク。取り消しとやり直しに対応
+- 撮影した画像やクリップボードの内容を最前面にピン留め
+- オフラインの文字認識（英語・日本語・中国語）
+- スクロールしながらつなぎ合わせる長いスクリーンショット
+- 変更可能なグローバルショートカット。ゲームなどフルスクリーンのアプリが前面にある間は自動的に無効になります
+
+## インストール
+
+macOS 14 以降が必要です。Apple シリコンと Intel の両方に対応しています。
+
+1. [Releases](https://github.com/EternalSeer/Haritori/releases/latest) から `Haritori-x.y.z.dmg` をダウンロードします。
+2. 開いて **Haritori** を **Applications** にドラッグします。
+3. Apple の公証を受けていないため、初回起動はブロックされます。一度開いたあと、システム設定 → プライバシーとセキュリティ を下にスクロールして **このまま開く** をクリックしてください。または次のコマンドを実行します。
+
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/Haritori.app
+   ```
+
+4. システム設定 → プライバシーとセキュリティ → 画面収録 で Haritori をオンにして、もう一度起動します。
+
+Haritori はメニューバー（はさみのアイコン）に常駐し、Dock には表示されません。
+F1・F3・F4 は fn キーを押しながら使います。システム設定 → キーボード で「F1、F2 などのキーを標準のファンクションキーとして使用」をオンにすれば fn は不要です。
+
+## ショートカット
+
+| キー | 動作 |
+| --- | --- |
+| F1 | 撮影 |
+| ⇧F1 | クイック撮影：ポインタのある画面をそのまま PNG で保存 |
+| ドラッグ / クリック | 範囲を選択 / ポインタの下のウインドウを選択 |
+| スクロール（選択前） | より大きい、または小さいウインドウに切り替え（最大で画面全体） |
+| Enter | 選択範囲をコピー |
+| ⌘S | PNG で保存 |
+| F4 / ⇧F4 | 撮影して文字を認識 / 撮影して文字をコピー |
+| ⌘O / ⇧⌘C | 選択範囲の文字を認識 / コピー |
+| ⌘L | 長いスクリーンショット：ページを自分で下へスクロールすると順につなぎ合わされます |
+| ⌘T、中クリック | 選択範囲を画面にピン留め |
+| C（選択前） | ポインタの下の色をコピー |
+| 矢印キー、W A S D | ポインタまたは選択範囲を 1 ポイント移動（Shift で 10） |
+| ツールバー | 四角形、楕円、矢印、ペン、テキスト、番号、モザイク。ツールを選ぶと色と太さが表示されます |
+| ⌘Z / ⇧⌘Z | 注釈の取り消し / やり直し |
+| ツール未選択で注釈をクリック | 選択：ドラッグで移動、Delete で削除 |
+| テキストツールで ⇧Return | 改行（Return で確定、Esc で破棄） |
+| 右クリック | 選択を解除。もう一度で撮影を終了 |
+| Esc | 撮影を終了 |
+| F3 | クリップボードの画像またはテキストをピン留め |
+| ⇧F3 | すべてのピンを隠す / 表示 |
+| ピンの上で：ドラッグ / スクロール / ダブルクリック / 右クリック | 移動 / 拡大縮小（ピンチも可） / 閉じる / メニュー |
+
+ほかのアプリが画面全体を占めている間（ゲームなど）は、グローバルショートカットを手放してキーをそのアプリに渡します。フルスクリーンをやめるか、ほかのアプリに切り替えると元に戻ります。
+
+グローバルショートカット、保存先、ログイン時に起動、上記のフルスクリーン設定は、メニューバーのアイコン → 環境設定 で変更できます。
+
+## ソースからビルド
+
+Xcode Command Line Tools が必要です。
+
+```bash
+./build-app.sh
+```
+
+ビルドして `/Applications/Haritori.app` にインストールします。作者の署名証明書がない環境ではアドホック署名になり、ビルドのたびに画面収録の許可を求められます。
+
+`./release.sh` はユニバーサル版の DMG を `dist/` に作成します。
+
+セルフチェック：
+
+```bash
+swift run Haritori --selftest
+```
+
+UI テスト：合成したマウス・キーボードイベントで実際の画面を操作し、画像とレポートを指定フォルダに書き出します（画面にウインドウがいくつか一瞬表示されます）。
+
+```bash
+open -n -W /Applications/Haritori.app --args --uitest /tmp/haritori-uitest
+```
+
+## ライセンス
+
+[MIT](LICENSE)
+
+---
+
+# 中文
+
+macOS 原生的截图和贴图小工具，Swift + AppKit，无第三方依赖。
+功能设计和快捷键参考 [MrTangLuyao/sniplite](https://github.com/MrTangLuyao/sniplite)（MIT，Windows），代码是独立重写的。
+
+- 截取区域或窗口，带放大镜和取色
+- 标注：矩形、椭圆、箭头、画笔、文字、序号、马赛克，支持撤销和重做
+- 把截图或剪贴板内容贴在屏幕最上层
+- 离线文字识别（中日英）
+- 长截图，边滚动边拼接
+- 可以改键的全局快捷键；游戏等全屏程序在前台时自动让出
+
+## 安装
+
+需要 macOS 14 以上，Apple 芯片和 Intel 都支持。
+
+1. 从 [Releases](https://github.com/EternalSeer/Haritori/releases/latest) 下载 `Haritori-x.y.z.dmg`。
+2. 打开它，把 **Haritori** 拖到 **Applications**。
+3. Haritori 没有经过 Apple 公证，第一次打开会被拦住。先打开一次，然后到 系统设置 → 隐私与安全性，拉到下面点 **仍要打开**。或者直接运行：
+
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/Haritori.app
+   ```
+
+4. 在 系统设置 → 隐私与安全性 → 屏幕录制 里打开 Haritori，然后重新启动它。
+
+Haritori 常驻菜单栏（剪刀图标），不在程序坞里显示。
+F1、F3、F4 需要按住 fn，或者在 系统设置 → 键盘 里打开“将 F1、F2 等键用作标准功能键”。
 
 ## 快捷键
 
@@ -29,7 +218,7 @@ F1、F3 需要按住 fn，或者在 系统设置 → 键盘 里打开“将 F1�
 | Enter | 复制选区 |
 | ⌘S | 保存为 PNG |
 | F4 / ⇧F4 | 截图后直接识别文字 / 直接复制文字 |
-| ⌘O / ⇧⌘C | 识别选区文字 / 复制选区文字（离线，中日英） |
+| ⌘O / ⇧⌘C | 识别选区文字 / 复制选区文字 |
 | ⌘L | 长截图：自己向下滚动页面，边滚边拼接 |
 | ⌘T、鼠标中键 | 把选区贴到屏幕上 |
 | C（未选区时） | 复制鼠标下的颜色 |
@@ -48,7 +237,19 @@ F1、F3 需要按住 fn，或者在 系统设置 → 键盘 里打开“将 F1�
 
 全局快捷键、保存位置、登录时启动和上面这个开关可以在菜单栏图标 → 偏好设置 里改。
 
-## 自检
+## 从源码构建
+
+需要 Xcode Command Line Tools。
+
+```bash
+./build-app.sh
+```
+
+构建并安装到 `/Applications/Haritori.app`。没有作者的签名证书时会用临时签名，每次重新构建后 macOS 都会重新要求屏幕录制权限。
+
+`./release.sh` 在 `dist/` 里生成通用版 DMG。
+
+自检：
 
 ```bash
 swift run Haritori --selftest
