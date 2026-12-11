@@ -63,7 +63,7 @@ F1, F3 and F4 need the fn key held, unless "Use F1, F2, etc. keys as standard fu
 
 While another app fills the whole screen (a game, for example), the global shortcuts are released so the keys reach that app. They come back when it leaves full screen or the front.
 
-The global shortcuts, the save folder, launch at login and the full-screen switch are in the menu bar icon → Preferences.
+The global shortcuts, the save folder, launch at login, the full-screen switch and the interface language (English or Chinese) are in the menu bar icon → Preferences.
 
 ## Build from source
 
@@ -152,7 +152,7 @@ F1・F3・F4 は fn キーを押しながら使います。システム設定 �
 
 ほかのアプリが画面全体を占めている間（ゲームなど）は、グローバルショートカットを手放してキーをそのアプリに渡します。フルスクリーンをやめるか、ほかのアプリに切り替えると元に戻ります。
 
-グローバルショートカット、保存先、ログイン時に起動、上記のフルスクリーン設定は、メニューバーのアイコン → 環境設定 で変更できます。
+グローバルショートカット、保存先、ログイン時に起動、上記のフルスクリーン設定、表示言語（英語または中国語）は、メニューバーのアイコン → Preferences で変更できます。
 
 ## ソースからビルド
 
@@ -241,7 +241,7 @@ F1、F3、F4 需要按住 fn，或者在 系统设置 → 键盘 里打开“将
 
 全屏程序（比如游戏）在前台时，全局快捷键会自动让出，按键交给那个程序；退出全屏或切走后恢复。
 
-全局快捷键、保存位置、登录时启动和上面这个开关可以在菜单栏图标 → 偏好设置 里改。
+全局快捷键、保存位置、登录时启动、上面这个开关和界面语言（英文或中文，默认英文）可以在菜单栏图标 → Preferences（偏好设置）里改。
 
 ## 从源码构建
 

@@ -7,17 +7,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         statusItem.button?.image = NSImage(systemSymbolName: "scissors", accessibilityDescription: "Haritori")
-        let menu = NSMenu()
-        for (index, action) in HotAction.allCases.enumerated() {
-            let item = menu.addItem(withTitle: action.title, action: #selector(run), keyEquivalent: "")
-            item.target = self
-            item.tag = index
-        }
-        menu.addItem(.separator())
-        menu.addItem(withTitle: "偏好设置…", action: #selector(preferences), keyEquivalent: ",").target = self
-        menu.addItem(withTitle: "退出 Haritori", action: #selector(NSApplication.terminate), keyEquivalent: "q")
-        statusItem.menu = menu
-
+        buildMenu()
         // Never shown (no Dock icon), but it is what makes ⌘X ⌘C ⌘V ⌘A work in the text fields.
         let edit = NSMenu(title: "Edit")
         edit.addItem(withTitle: "Cut", action: #selector(NSText.cut(_:)), keyEquivalent: "x")
@@ -32,13 +22,27 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let taken = HotAction.registerAll().map { Settings.binding(for: $0).label }
         if !taken.isEmpty {
             let alert = NSAlert()
-            alert.messageText = "快捷键被占用：\(taken.joined(separator: "、"))"
-            alert.informativeText = "这些快捷键已被其他程序注册，仍可以从菜单栏图标使用对应功能。"
+            alert.messageText = L("Shortcuts already taken: \(taken.joined(separator: ", "))", "快捷键被占用：\(taken.joined(separator: "、"))")
+            alert.informativeText = L("Another app has registered these shortcuts. The features are still available from the menu bar icon.", "这些快捷键已被其他程序注册，仍可以从菜单栏图标使用对应功能。")
             alert.runModal()
         }
         FullScreenGuard.start()
         // Ask for the Screen Recording permission at first launch rather than at the first F1.
         if !CGPreflightScreenCaptureAccess() { CGRequestScreenCaptureAccess() }
+    }
+
+    /// The status menu; built again when the language changes.
+    func buildMenu() {
+        let menu = NSMenu()
+        for (index, action) in HotAction.allCases.enumerated() {
+            let item = menu.addItem(withTitle: action.title, action: #selector(run), keyEquivalent: "")
+            item.target = self
+            item.tag = index
+        }
+        menu.addItem(.separator())
+        menu.addItem(withTitle: L("Preferences…", "偏好设置…"), action: #selector(preferences), keyEquivalent: ",").target = self
+        menu.addItem(withTitle: L("Quit Haritori", "退出 Haritori"), action: #selector(NSApplication.terminate), keyEquivalent: "q")
+        statusItem.menu = menu
     }
 
     @objc private func run(_ sender: NSMenuItem) { HotAction.allCases[sender.tag].perform() }

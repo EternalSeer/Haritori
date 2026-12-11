@@ -192,10 +192,10 @@ enum LongCapture {
 
     static func start(rect: CGRect) {
         guard !active else { return NSSound.beep() }
-        hud = RegionHUD(rect: rect, buttons: [("复制", { finish { Output.copy($0) } }),
-                                             ("保存", { finish { $0.cgImage(forProposedRect: nil, context: nil, hints: nil).map(Output.save) } }),
-                                             ("取消", { finish { _ in } })])
-        hud?.text = "请向下滚动页面"
+        hud = RegionHUD(rect: rect, buttons: [(L("Copy", "复制"), { finish { Output.copy($0) } }),
+                                             (L("Save", "保存"), { finish { $0.cgImage(forProposedRect: nil, context: nil, hints: nil).map(Output.save) } }),
+                                             (L("Cancel", "取消"), { finish { _ in } })])
+        hud?.text = L("Scroll the page down", "请向下滚动页面")
         task = Task { @MainActor in
             do {
                 let target = try await RegionTarget(rect: rect)
@@ -212,7 +212,7 @@ enum LongCapture {
                     ctx.draw(frame, in: CGRect(x: 0, y: 0, width: w, height: h))
                     stitcher?.add(Array(UnsafeRawBufferPointer(start: data, count: w * h * 4)))
                     let rows = stitcher?.rows ?? 0
-                    hud?.text = rows >= Stitcher.maxRows - h ? "已到长度上限 \(rows) px" : "已拼接 \(rows) px · 请慢慢向下滚动"
+                    hud?.text = rows >= Stitcher.maxRows - h ? L("Length limit reached: \(rows) px", "已到长度上限 \(rows) px") : L("Stitched \(rows) px · keep scrolling down slowly", "已拼接 \(rows) px · 请慢慢向下滚动")
                     try? await Task.sleep(nanoseconds: 100_000_000)
                 }
             } catch {

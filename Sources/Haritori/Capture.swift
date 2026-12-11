@@ -30,10 +30,10 @@ final class CaptureSession {
         CGRequestScreenCaptureAccess()
         NSApp.activate(ignoringOtherApps: true)
         let alert = NSAlert()
-        alert.messageText = "Haritori 需要“屏幕录制”权限"
-        alert.informativeText = "请在 系统设置 → 隐私与安全性 → 屏幕录制 中打开 Haritori，然后重新启动 Haritori。"
-        alert.addButton(withTitle: "打开系统设置")
-        alert.addButton(withTitle: "取消")
+        alert.messageText = L("Haritori needs the Screen Recording permission", "Haritori 需要“屏幕录制”权限")
+        alert.informativeText = L("Turn Haritori on in System Settings → Privacy & Security → Screen Recording, then start Haritori again.", "请在 系统设置 → 隐私与安全性 → 屏幕录制 中打开 Haritori，然后重新启动 Haritori。")
+        alert.addButton(withTitle: L("Open System Settings", "打开系统设置"))
+        alert.addButton(withTitle: L("Cancel", "取消"))
         if alert.runModal() == .alertFirstButtonReturn,
            let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture") {
             NSWorkspace.shared.open(url)
@@ -100,7 +100,7 @@ final class CaptureSession {
                 guard let image = try await grab(screen, content) else { throw CocoaError(.featureUnsupported) }
                 let file = Output.newFile("png")
                 try Output.writePNG(image, to: file)
-                Toast.show("已保存 \(file.lastPathComponent)")
+                Toast.show(L("Saved \(file.lastPathComponent)", "已保存 \(file.lastPathComponent)"))
             } catch {
                 NSApp.activate(ignoringOtherApps: true)
                 NSAlert(error: error).runModal()
@@ -159,7 +159,7 @@ enum Output {
     static func copy(_ image: NSImage) {
         NSPasteboard.general.clearContents()
         NSPasteboard.general.writeObjects([image])
-        Toast.show("已复制图片")
+        Toast.show(L("Image copied", "已复制图片"))
     }
 
     private static func fileName(_ ext: String) -> String {

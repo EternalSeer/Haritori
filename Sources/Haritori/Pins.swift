@@ -98,8 +98,8 @@ private final class PinView: NSView {
 
     override func menu(for event: NSEvent) -> NSMenu? {
         let menu = NSMenu()
-        menu.addItem(withTitle: "复制", action: #selector(PinPanel.copyImage), keyEquivalent: "").target = panel
-        menu.addItem(withTitle: "关闭", action: #selector(NSWindow.close), keyEquivalent: "").target = panel
+        menu.addItem(withTitle: L("Copy", "复制"), action: #selector(PinPanel.copyImage), keyEquivalent: "").target = panel
+        menu.addItem(withTitle: L("Close", "关闭"), action: #selector(NSWindow.close), keyEquivalent: "").target = panel
         return menu
     }
 }

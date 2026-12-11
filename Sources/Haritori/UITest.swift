@@ -173,7 +173,7 @@ enum UITest {
             move(p)
             log("      cursor \(name): \(cursorName())")
         }
-        if let b = button("复制") {
+        if let b = button(L("Copy", "复制")) {
             let p = b.convert(CGPoint(x: b.bounds.midX, y: b.bounds.midY), to: view)
             move(p)
             log("      cursor on toolbar button: \(cursorName())")
@@ -189,19 +189,19 @@ enum UITest {
         check(view.selection == CGRect(x: 90, y: 90, width: 610, height: 360), "corner drag resizes: \(String(describing: view.selection))")
 
         // ---- Annotations
-        press("矩形")
+        press(L("Rectangle", "矩形"))
         drag(CGPoint(x: 110, y: 320), CGPoint(x: 360, y: 372))
-        press("椭圆")
+        press(L("Ellipse", "椭圆"))
         drag(CGPoint(x: 110, y: 270), CGPoint(x: 330, y: 318))
-        press("箭头")
+        press(L("Arrow", "箭头"))
         drag(CGPoint(x: 600, y: 200), CGPoint(x: 420, y: 290))
-        press("画笔")
+        press(L("Pen", "画笔"))
         drag(CGPoint(x: 120, y: 130), CGPoint(x: 400, y: 150), steps: 20)
-        press("序号")
+        press(L("Number", "序号"))
         for x in [540, 580, 620] { click(CGPoint(x: x, y: 150)) }
-        press("马赛克")
+        press(L("Mosaic", "马赛克"))
         drag(CGPoint(x: 110, y: 240), CGPoint(x: 340, y: 285))
-        press("文字")
+        press(L("Text", "文字"))
         click(CGPoint(x: 420, y: 120))
         if let field = all(NSTextField.self, in: view).first(where: { $0.isEditable }) {
             field.currentEditor()?.insertText("文字标注 Text")  // as typing does
@@ -214,7 +214,7 @@ enum UITest {
         } else {
             log("FAIL  text tool opened no field")
         }
-        press("文字")
+        press(L("Text", "文字"))
         move(CGPoint(x: 300, y: 250))
         log("      cursor inside, locked, no tool: \(cursorName())")
         move(CGPoint(x: 750, y: 480))
@@ -251,7 +251,7 @@ enum UITest {
             log("      OCR of clean text: \(text.replacingOccurrences(of: "\n", with: " | "))")
             check(text.contains("12345") && text.contains("中文") && text.contains("日本語"), "OCR reads English, Chinese and Japanese")
             ResultPanel.show(text, near: window.frame)
-            if let panel = NSApp.windows.first(where: { $0.title == "文字识别" }), let content = panel.contentView {
+            if let panel = NSApp.windows.first(where: { $0.title == L("Recognized Text", "文字识别") }), let content = panel.contentView {
                 snapshot(content, "09-ocr-panel")
                 panel.close()
             }
@@ -278,13 +278,13 @@ enum UITest {
 
         // ---- Other windows
         let hud = RegionHUD(rect: CGRect(x: origin.x + 200, y: origin.y + 300, width: 400, height: 200),
-                            buttons: [("复制", {}), ("保存", {}), ("取消", {})])
-        hud.text = "已拼接 1234 px · 请慢慢向下滚动"
+                            buttons: [(L("Copy", "复制"), {}), (L("Save", "保存"), {}), (L("Cancel", "取消"), {})])
+        hud.text = L("Stitched 1234 px · keep scrolling down slowly", "已拼接 1234 px · 请慢慢向下滚动")
         if let bar = NSApp.windows.first(where: { $0 is NSPanel && $0.contentView is NSStackView }), let content = bar.contentView {
             snapshot(content, "11-long-capture-bar")
         }
         hud.close()
-        if let content = Toast.show("已复制 28 个字").contentView { snapshot(content, "13-toast") }
+        if let content = Toast.show(L("Copied 28 characters", "已复制 28 个字")).contentView { snapshot(content, "13-toast") }
         Preferences.shared.show()
         if let prefs = NSApp.windows.first(where: { $0.title.hasPrefix("Haritori") }), let content = prefs.contentView {
             snapshot(content, "12-preferences")
