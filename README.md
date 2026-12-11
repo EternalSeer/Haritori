@@ -59,3 +59,7 @@ swift run Haritori --selftest
 ```bash
 open -n -W /Applications/Haritori.app --args --uitest /tmp/haritori-uitest
 ```
+
+## 许可证
+
+[MIT](LICENSE)
