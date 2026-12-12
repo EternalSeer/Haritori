@@ -59,9 +59,9 @@ enum HotAction: String, CaseIterable {
 enum Settings {
     private static let defaults = UserDefaults.standard
 
-    /// Interface language: "en" (default), "zh" or "ja".
+    /// Interface language: "en", "zh" or "ja"; until one is picked, the system's first language.
     static var language: String {
-        get { defaults.string(forKey: "language") ?? "en" }
+        get { defaults.string(forKey: "language") ?? String((Locale.preferredLanguages.first ?? "en").prefix(2)) }
         set { defaults.set(newValue, forKey: "language") }
     }
 
