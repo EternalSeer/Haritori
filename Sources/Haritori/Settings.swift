@@ -97,11 +97,14 @@ enum Settings {
 enum FullScreenGuard {
     private(set) static var suspended = false
     private static var timer: Timer?
+    private static var awake: NSObjectProtocol?
 
     static func start() {
         NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didActivateApplicationNotification, object: nil,
                                                           queue: .main) { _ in check() }
         // An app can go full screen without becoming active again, so also look every second and a half.
+        // Without this, App Nap delays the timer for a long time while Haritori sits in the background.
+        awake = ProcessInfo.processInfo.beginActivity(options: .userInitiatedAllowingIdleSystemSleep, reason: "watching for full-screen apps")
         timer = Timer.scheduledTimer(withTimeInterval: 1.5, repeats: true) { _ in check() }
         check()
     }
