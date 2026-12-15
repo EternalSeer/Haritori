@@ -17,7 +17,7 @@ enum HotKeys {
                 var id = EventHotKeyID()
                 GetEventParameter(event, EventParamName(kEventParamDirectObject), EventParamType(typeEventHotKeyID),
                                   nil, MemoryLayout<EventHotKeyID>.size, nil, &id)
-                // The periodic check can lag behind a game that has just gone full screen, so look again now.
+                // A game can go full screen without any notification, so look again now.
                 FullScreenGuard.check()
                 if !FullScreenGuard.suspended { HotKeys.handlers[id.id]?() }
                 return noErr

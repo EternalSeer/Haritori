@@ -96,16 +96,15 @@ enum Settings {
 /// so the keys reach that app; they come back when it leaves the front or leaves full screen.
 enum FullScreenGuard {
     private(set) static var suspended = false
-    private static var timer: Timer?
-    private static var awake: NSObjectProtocol?
-
     static func start() {
-        NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didActivateApplicationNotification, object: nil,
-                                                          queue: .main) { _ in check() }
-        // An app can go full screen without becoming active again, so also look every second and a half.
-        // Without this, App Nap delays the timer for a long time while Haritori sits in the background.
-        awake = ProcessInfo.processInfo.beginActivity(options: .userInitiatedAllowingIdleSystemSleep, reason: "watching for full-screen apps")
-        timer = Timer.scheduledTimer(withTimeInterval: 1.5, repeats: true) { _ in check() }
+        // No polling: look when the front app or the Space changes (native full screen is its own Space) or a display
+        // changes mode. A game that goes full screen with none of these is caught when a hotkey fires (HotKeys).
+        let ws = NSWorkspace.shared.notificationCenter
+        for name in [NSWorkspace.didActivateApplicationNotification, NSWorkspace.activeSpaceDidChangeNotification] {
+            ws.addObserver(forName: name, object: nil, queue: .main) { _ in check() }
+        }
+        NotificationCenter.default.addObserver(forName: NSApplication.didChangeScreenParametersNotification, object: nil,
+                                               queue: .main) { _ in check() }
         check()
     }
 
